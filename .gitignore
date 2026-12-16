@@ -4,7 +4,8 @@
 !.env.example
 
 # Personal data: CVs, profile, generated documents, tracker
-outputs/
+outputs/*
+!outputs/.gitkeep
 data/*
 !data/*.example.*
 !data/.gitkeep

@@ -1,1 +1,4 @@
 # Packages are added here in the step that first needs them.
+-e .            # installs jobkit itself, linked to src/
+python-dotenv   # reads .env
+pytest          # runs the tests

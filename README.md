@@ -7,7 +7,8 @@ part-time software roles in Melbourne.
 **It never submits applications.** It prepares documents and tracks them; I review
 and submit everything myself.
 
-> Status: early development. Only the repository setup is done so far.
+> Status: early development. The project structure and config are done; no
+> job features exist yet.
 
 ## Setup
 
@@ -22,10 +23,27 @@ pip install -r requirements.txt
 Copy-Item .env.example .env
 ```
 
+Check the setup and run the tests:
+
+```powershell
+python -m jobkit.config
+python -m pytest
+```
+
+## Project structure
+
+| Path | Contents |
+|---|---|
+| `src/jobkit/` | Application code; `config.py` holds paths and reads `.env` |
+| `data/` | Your personal profile (gitignored) |
+| `templates/` | Document templates |
+| `outputs/` | Generated CVs and cover letters (gitignored) |
+| `tests/` | Automated tests |
+
 ## Roadmap
 
 - [x] 0. Repo setup
-- [ ] 1. Project structure and config
+- [x] 1. Project structure and config
 - [ ] 2. Structured profile (master CV)
 - [ ] 3. Job ad parser (text or URL)
 - [ ] 4. Match score and missing skills
