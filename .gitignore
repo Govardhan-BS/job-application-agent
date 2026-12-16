@@ -1,0 +1,32 @@
+# Secrets: only the template is ever committed
+.env
+.env.*
+!.env.example
+
+# Personal data: CVs, profile, generated documents, tracker
+outputs/
+data/*
+!data/*.example.*
+!data/.gitkeep
+*.pdf
+*.docx
+*.doc
+*.db
+*.sqlite
+*.sqlite3
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.claude/
