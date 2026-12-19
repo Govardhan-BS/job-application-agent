@@ -59,11 +59,23 @@ back to the page text. Some sites (LinkedIn, SEEK) block downloads; paste the te
 instead. Skills come from a fixed list in `job_ad.py` (`SKILLS`); add any it misses.
 Fields it can't find show as `(not found)`.
 
+## Job search preferences
+
+Tell the Job Finder what to look for. It asks for job type, field, location, remote,
+keywords and how recent the ads should be:
+
+```powershell
+python -m jobkit.search_profile
+```
+
+Answers are saved to `data/search_profile.yaml` (gitignored). Run it again to change
+them; pressing Enter keeps your last answer, and `-` clears a keyword list.
+
 ## Project structure
 
 | Path | Contents |
 |---|---|
-| `src/jobkit/` | Application code; `config.py` holds paths and reads `.env`, `profile.py` loads your profile, `job_ad.py` reads job ads |
+| `src/jobkit/` | Application code; `config.py` holds paths and reads `.env`, `profile.py` loads your profile, `job_ad.py` reads job ads, `search_profile.py` saves search preferences |
 | `data/` | Your profile (gitignored) and `profile.example.yaml` |
 | `templates/` | Document templates |
 | `outputs/` | Generated CVs and cover letters (gitignored) |
@@ -84,6 +96,19 @@ Fields it can't find show as `(not found)`.
 - [ ] 10. Web UI
 - [ ] 11. Tests for the parser, matcher and generators
 - [ ] 12. Full docs and demo
+
+### Job Finder + Tracker (in progress)
+
+Searches SEEK, Indeed and LinkedIn, tracks every job, and helps prepare applications.
+You always apply yourself.
+
+- [x] A. Search preferences
+- [ ] B. Login handling (you log in by hand in a visible browser)
+- [ ] C. Search scrapers: SEEK, Indeed, LinkedIn
+- [ ] D. Careers page finder
+- [ ] E. Tracker (SQLite + Excel export)
+- [ ] F. Review and prepare
+- [ ] G. CLI commands and docs
 
 ## Privacy
 
