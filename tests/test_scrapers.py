@@ -1,6 +1,8 @@
 from pathlib import Path
 
-from jobkit.scrapers import Job, build_searches, dedupe, indeed, scrape_site, seek, wanted
+from jobkit.scrapers import (
+    Job, build_searches, dedupe, indeed, linkedin, scrape_site, seek, wanted,
+)
 from jobkit.search_profile import DEFAULTS
 
 FIXTURES = Path(__file__).parent / "fixtures"
@@ -173,3 +175,31 @@ def test_indeed_detail():
     assert "Strong SQL and Python." in detail["description"]
     assert detail["easy_apply"] is True
     assert indeed.parse_detail("<div id='jobDescriptionText'>x</div>")["easy_apply"] is False
+
+
+# --- LinkedIn ---
+
+def test_linkedin_search_url():
+    prefs = {**DEFAULTS, "location": "Melbourne VIC", "posted_within": "7d"}
+    assert linkedin.search_url("machine learning intern", "Internship", prefs) == (
+        "https://www.linkedin.com/jobs/search/?keywords=machine+learning"
+        "&location=Melbourne+VIC&f_TPR=r604800&f_JT=I")
+
+
+def test_linkedin_results_both_layouts():
+    jobs = linkedin.parse_results(read("linkedin_results.html"))
+    assert [j.title for j in jobs] == ["Machine Learning Intern", "Junior Web Developer"]
+    logged_in, guest = jobs
+    assert logged_in.company == "Neural Labs"
+    assert logged_in.location == "Melbourne, Victoria, Australia (Hybrid)"
+    assert logged_in.url == "https://www.linkedin.com/jobs/view/4012345678/"
+    assert logged_in.easy_apply and logged_in.posted == "2 days ago"
+    assert guest.url == "https://www.linkedin.com/jobs/view/4099999999/"
+    assert (guest.company, guest.salary) == ("ShopCo", "A$65,000 - A$75,000")
+    assert not guest.easy_apply
+
+
+def test_linkedin_detail():
+    detail = linkedin.parse_detail(read("linkedin_detail.html"))
+    assert "Python and Docker needed." in detail["description"]
+    assert detail["easy_apply"] is True
