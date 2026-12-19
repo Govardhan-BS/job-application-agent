@@ -1,5 +1,6 @@
 """Project paths and settings. Other modules import these from here."""
 
+import logging
 import os
 from pathlib import Path
 
@@ -10,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[2]
 DATA_DIR = ROOT / "data"
 TEMPLATES_DIR = ROOT / "templates"
 OUTPUTS_DIR = ROOT / "outputs"
+LOGS_DIR = ROOT / "logs"
 
 # Copies .env values into os.environ. Variables already set in the terminal win.
 load_dotenv(ROOT / ".env")
@@ -27,6 +29,18 @@ def get_api_key() -> str:
         )
     return key
 
+
+def setup_logging() -> Path:
+    """Log everything to logs/jobkit.log; only warnings and errors reach the terminal."""
+    LOGS_DIR.mkdir(exist_ok=True)
+    log_file = LOGS_DIR / "jobkit.log"
+    file_handler = logging.FileHandler(log_file, encoding="utf-8")
+    file_handler.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(name)s: %(message)s"))
+    console = logging.StreamHandler()
+    console.setLevel(logging.WARNING)
+    console.setFormatter(logging.Formatter("%(levelname)s: %(message)s"))
+    logging.basicConfig(level=logging.INFO, handlers=[file_handler, console], force=True)
+    return log_file
 
 # Setup check: python -m jobkit.config
 if __name__ == "__main__":

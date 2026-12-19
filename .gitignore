@@ -33,3 +33,6 @@ Thumbs.db
 .idea/
 .vscode/
 .claude/
+
+# Logs
+logs/

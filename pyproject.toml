@@ -21,6 +21,9 @@ dependencies = [
 [project.optional-dependencies]
 dev = ["pytest"]
 
+[project.scripts]
+jobkit = "jobkit.cli:main"
+
 [tool.setuptools.packages.find]
 where = ["src"]
 
