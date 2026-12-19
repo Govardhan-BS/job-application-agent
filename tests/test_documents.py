@@ -62,3 +62,23 @@ def test_generate_documents_writes_docx_and_pdf(tmp_path):
     letter = "\n".join(p.text for p in Document(folder / "Cover_Letter.docx").paragraphs)
     assert "Dear Hiring Manager," in letter and "Re: Junior Developer (Python)" in letter
     assert (folder / "CV.pdf").read_bytes().startswith(b"%PDF")
+
+
+def test_api_errors_become_clear_messages():
+    import anthropic
+    import httpx2
+
+    class Failing:
+        def __init__(self, error):
+            def parse(**request):
+                raise error
+            self.beta = SimpleNamespace(messages=SimpleNamespace(parse=parse))
+
+    request = httpx2.Request("POST", "https://api.anthropic.com/v1/messages")
+    bad_key = anthropic.AuthenticationError(
+        "invalid x-api-key", response=httpx2.Response(401, request=request), body=None)
+    with pytest.raises(RuntimeError, match="Check the key in .env"):
+        tailor(PROFILE, JOB, Failing(bad_key))
+    offline = anthropic.APIConnectionError(request=request)
+    with pytest.raises(RuntimeError, match="internet connection"):
+        tailor(PROFILE, JOB, Failing(offline))

@@ -99,6 +99,7 @@ def scrape_site(context, site, prefs: dict, known: set = frozenset(), ask=input,
     page = context.new_page()
     try:
         for query, field, job_type in searches:
+            log.info("%s: searching %r (%s)", site.SOURCE, query, job_type)
             page.goto(site.search_url(query, job_type, prefs))
             if not wait_for_human(page, ask):
                 log.warning("%s: stopped at a human check", site.SOURCE)
@@ -118,6 +119,7 @@ def scrape_site(context, site, prefs: dict, known: set = frozenset(), ask=input,
                 if not wait_for_human(page, ask):
                     return found
                 detail = site.parse_detail(page.content())
+                log.info("%s: read %s", site.SOURCE, job.url)
                 job.description = detail["description"]
                 job.easy_apply = job.easy_apply or detail["easy_apply"]
                 job.field, job.job_type = field, job.job_type or job_type

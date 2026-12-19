@@ -55,11 +55,8 @@ Rules:
 - Australian English. Plain, specific and honest; no cliches."""
 
 
-def tailor(profile: dict, job: dict, client=None) -> Tailored:
-    """Ask Claude for tailored content, then drop anything not backed by the profile."""
-    client = client or anthropic.Anthropic(api_key=get_api_key())
-    ad = f"Title: {job['title']}\nCompany: {job['company']}\n\n{job.get('description', '')}"
-    response = client.beta.messages.parse(
+def _ask_claude(client, profile: dict, ad: str):
+    return client.beta.messages.parse(
         model=MODEL,
         max_tokens=16000,
         betas=["server-side-fallback-2026-07-01"],
@@ -70,6 +67,25 @@ def tailor(profile: dict, job: dict, client=None) -> Tailored:
                    f"<job_ad>\n{ad}\n</job_ad>"}],
         output_format=Tailored,
     )
+
+
+def tailor(profile: dict, job: dict, client=None) -> Tailored:
+    """Ask Claude for tailored content, then drop anything not backed by the profile."""
+    client = client or anthropic.Anthropic(api_key=get_api_key())
+    ad = f"Title: {job['title']}\nCompany: {job['company']}\n\n{job.get('description', '')}"
+    try:
+        response = _ask_claude(client, profile, ad)
+    except anthropic.AuthenticationError:
+        raise RuntimeError("The Claude API rejected ANTHROPIC_API_KEY. Check the key in .env.") from None
+    except anthropic.PermissionDeniedError as error:
+        raise RuntimeError(f"The Claude API refused the request: {error.message}") from None
+    except anthropic.RateLimitError:
+        raise RuntimeError("Claude API rate limit reached. Wait a minute and try again.") from None
+    except anthropic.APIConnectionError:
+        raise RuntimeError("Couldn't reach the Claude API. Check your internet connection.") from None
+    except anthropic.APIStatusError as error:
+        # e.g. "credit balance is too low" arrives as a 400 with that message
+        raise RuntimeError(f"Claude API error ({error.status_code}): {error.message}") from None
     if response.stop_reason == "refusal" or response.parsed_output is None:
         raise RuntimeError("Claude declined to write documents for this job ad.")
     result = response.parsed_output

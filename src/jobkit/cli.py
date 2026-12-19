@@ -26,9 +26,16 @@ SITES = {"seek": seek, "indeed": indeed, "linkedin": linkedin}
 @contextmanager
 def browser_session():
     """The visible, logged-in browser; closing it saves the session."""
+    from playwright.sync_api import Error as PlaywrightError
     from playwright.sync_api import sync_playwright
     with sync_playwright() as playwright:
-        context = open_browser(playwright)
+        try:
+            context = open_browser(playwright)
+        except PlaywrightError as error:
+            if "Executable doesn't exist" in str(error):
+                raise RuntimeError("The browser isn't installed. Run: "
+                                   "python -m playwright install chromium") from None
+            raise
         try:
             yield context
         finally:
