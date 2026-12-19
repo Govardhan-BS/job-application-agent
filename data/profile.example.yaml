@@ -1,0 +1,41 @@
+# Master profile: everything about you, in one place. Later steps pick from it.
+# Copy to data/profile.yaml (gitignored) and replace these placeholders.
+# Write every true bullet here; tailoring chooses and rewords, it never invents.
+
+name: Alex Example
+email: alex@example.com
+phone: "+61 400 000 000"
+location: Melbourne, VIC
+links:
+  github: https://github.com/example
+  linkedin: https://www.linkedin.com/in/example
+
+summary: >
+  Computer science student looking for a software internship or part-time role.
+
+# Grouped so the CV can print them by category. The matcher uses every group.
+skills:
+  languages: [Python, JavaScript, SQL]
+  frameworks: [Flask, React]
+  tools: [Git, Docker, Linux]
+
+education:
+  - degree: Bachelor of Computer Science
+    school: Example University
+    dates: 2024 - 2027
+
+experience:
+  - title: IT Support Assistant (part-time)
+    company: Example Library
+    dates: 2025 - present
+    bullets:
+      - Resolved 20+ hardware and software tickets a week for staff and visitors.
+      - Wrote a Python script that cut weekly report preparation from 2 hours to 10 minutes.
+
+projects:
+  - name: Study Planner
+    tech: [Python, Flask, SQLite]
+    link: https://github.com/example/study-planner
+    bullets:
+      - Built a web app that schedules study sessions around class timetables.
+      - Added pytest tests covering the scheduling logic.

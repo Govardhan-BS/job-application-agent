@@ -7,8 +7,8 @@ part-time software roles in Melbourne.
 **It never submits applications.** It prepares documents and tracks them; I review
 and submit everything myself.
 
-> Status: early development. The project structure and config are done; no
-> job features exist yet.
+> Status: early development. Structure, config and the master profile are done;
+> no job features exist yet.
 
 ## Setup
 
@@ -30,12 +30,25 @@ python -m jobkit.config
 python -m pytest
 ```
 
+## Your profile
+
+`data/profile.yaml` is your master CV: contact details, grouped skills, education,
+experience and projects. Every later step reads from it. Start from the example:
+
+```powershell
+Copy-Item data\profile.example.yaml data\profile.yaml
+python -m jobkit.profile   # checks it and lists anything missing
+```
+
+Write every true bullet point you have; tailoring will choose and reword them, never
+invent new ones. `profile.yaml` is gitignored, so your details stay on your machine.
+
 ## Project structure
 
 | Path | Contents |
 |---|---|
-| `src/jobkit/` | Application code; `config.py` holds paths and reads `.env` |
-| `data/` | Your personal profile (gitignored) |
+| `src/jobkit/` | Application code; `config.py` holds paths and reads `.env`, `profile.py` loads your profile |
+| `data/` | Your profile (gitignored) and `profile.example.yaml` |
 | `templates/` | Document templates |
 | `outputs/` | Generated CVs and cover letters (gitignored) |
 | `tests/` | Automated tests |
@@ -44,7 +57,7 @@ python -m pytest
 
 - [x] 0. Repo setup
 - [x] 1. Project structure and config
-- [ ] 2. Structured profile (master CV)
+- [x] 2. Structured profile (master CV)
 - [ ] 3. Job ad parser (text or URL)
 - [ ] 4. Match score and missing skills
 - [ ] 5. CV tailoring with the Claude API
