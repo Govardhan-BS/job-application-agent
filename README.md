@@ -7,8 +7,8 @@ part-time software roles in Melbourne.
 **It never submits applications.** It prepares documents and tracks them; I review
 and submit everything myself.
 
-> Status: early development. Structure, config and the master profile are done;
-> no job features exist yet.
+> Status: early development. Structure, config, the master profile and the job ad
+> parser are done.
 
 ## Setup
 
@@ -43,11 +43,27 @@ python -m jobkit.profile   # checks it and lists anything missing
 Write every true bullet point you have; tailoring will choose and reword them, never
 invent new ones. `profile.yaml` is gitignored, so your details stay on your machine.
 
+## Reading a job ad
+
+`jobkit.job_ad` pulls the title, company, location and skills out of a job ad. It uses
+plain rules (no AI, no cost):
+
+```powershell
+python -m jobkit.job_ad https://example.com/jobs/123   # a job ad URL
+python -m jobkit.job_ad ad.txt                         # a saved ad
+python -m jobkit.job_ad                                # paste, then Ctrl+Z and Enter
+```
+
+For URLs it reads the page's JobPosting data when the site provides it, then falls
+back to the page text. Some sites (LinkedIn, SEEK) block downloads; paste the text
+instead. Skills come from a fixed list in `job_ad.py` (`SKILLS`); add any it misses.
+Fields it can't find show as `(not found)`.
+
 ## Project structure
 
 | Path | Contents |
 |---|---|
-| `src/jobkit/` | Application code; `config.py` holds paths and reads `.env`, `profile.py` loads your profile |
+| `src/jobkit/` | Application code; `config.py` holds paths and reads `.env`, `profile.py` loads your profile, `job_ad.py` reads job ads |
 | `data/` | Your profile (gitignored) and `profile.example.yaml` |
 | `templates/` | Document templates |
 | `outputs/` | Generated CVs and cover letters (gitignored) |
@@ -58,7 +74,7 @@ invent new ones. `profile.yaml` is gitignored, so your details stay on your mach
 - [x] 0. Repo setup
 - [x] 1. Project structure and config
 - [x] 2. Structured profile (master CV)
-- [ ] 3. Job ad parser (text or URL)
+- [x] 3. Job ad parser (text or URL)
 - [ ] 4. Match score and missing skills
 - [ ] 5. CV tailoring with the Claude API
 - [ ] 6. Cover letter generator
