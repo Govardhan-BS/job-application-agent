@@ -1,6 +1,3 @@
-# Packages are added here in the step that first needs them.
--e .            # installs jobkit itself, linked to src/
-python-dotenv   # reads .env
-pyyaml          # reads data/profile.yaml
-pytest          # runs the tests
-playwright      # visible browser for job sites; then run: python -m playwright install chromium
+# Dependencies live in pyproject.toml. This installs jobkit (linked to src/) with them,
+# plus the dev tools (pytest).
+-e .[dev]

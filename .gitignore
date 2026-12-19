@@ -11,6 +11,8 @@ data/*
 !data/.gitkeep
 *.pdf
 *.docx
+# CV and letter templates are committed; generated documents are not
+!templates/*.docx
 *.doc
 *.db
 *.sqlite
