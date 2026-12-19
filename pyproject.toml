@@ -10,6 +10,12 @@ dependencies = [
     "python-dotenv",  # reads .env
     "pyyaml",         # reads data/*.yaml
     "playwright",     # visible browser for job sites; also run: python -m playwright install chromium
+    "beautifulsoup4", # reads job site pages
+    "anthropic",      # Claude API, for tailored CVs and cover letters
+    "python-docx",    # writes DOCX documents
+    "fpdf2",          # writes PDF documents
+    "openpyxl",       # writes the Excel tracker
+    "streamlit",      # web dashboard
 ]
 
 [project.optional-dependencies]
