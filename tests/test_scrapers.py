@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from jobkit.scrapers import Job, build_searches, dedupe, scrape_site, seek, wanted
+from jobkit.scrapers import Job, build_searches, dedupe, indeed, scrape_site, seek, wanted
 from jobkit.search_profile import DEFAULTS
 
 FIXTURES = Path(__file__).parent / "fixtures"
@@ -147,3 +147,29 @@ def test_seek_detail():
     detail = seek.parse_detail(read("seek_detail.html"))
     assert "Python and Django" in detail["description"]
     assert detail["easy_apply"] is True
+
+
+# --- Indeed ---
+
+def test_indeed_search_url_uses_job_type_filter():
+    prefs = {**DEFAULTS, "location": "Melbourne VIC", "posted_within": "30d"}
+    assert indeed.search_url("data analyst intern", "Internship", prefs) == (
+        "https://au.indeed.com/jobs?q=data+analyst&l=Melbourne+VIC&fromage=14&jt=internship")
+
+
+def test_indeed_results():
+    jobs = indeed.parse_results(read("indeed_results.html"))
+    assert [j.title for j in jobs] == ["Junior Data Analyst", "Graduate Developer"]
+    first = jobs[0]
+    assert (first.company, first.location) == ("Data Co", "Melbourne VIC 3000")
+    assert first.url == "https://au.indeed.com/viewjob?jk=a1b2c3d4"
+    assert (first.salary, first.job_type) == ("$70,000 - $80,000 a year", "Full-time")
+    assert first.posted == "Posted 3 days ago"
+    assert first.easy_apply and not jobs[1].easy_apply
+
+
+def test_indeed_detail():
+    detail = indeed.parse_detail(read("indeed_detail.html"))
+    assert "Strong SQL and Python." in detail["description"]
+    assert detail["easy_apply"] is True
+    assert indeed.parse_detail("<div id='jobDescriptionText'>x</div>")["easy_apply"] is False
