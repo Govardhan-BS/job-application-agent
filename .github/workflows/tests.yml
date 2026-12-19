@@ -11,4 +11,5 @@ jobs:
         with:
           python-version: "3.13"
       - run: pip install -r requirements.txt
+      - run: python -m playwright install --with-deps chromium   # the apply tests use a real browser
       - run: python -m pytest -v
