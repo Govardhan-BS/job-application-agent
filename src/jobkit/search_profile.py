@@ -25,6 +25,7 @@ DEFAULTS = {
     "include_keywords": [],
     "exclude_keywords": [],
     "posted_within": "7d",
+    "max_jobs_per_site": 25,
 }
 
 
@@ -122,6 +123,13 @@ def run_setup(path: Path = SEARCH_PROFILE_PATH, ask=input) -> dict:
     picked = ask_multi("   Posted within (pick one)", tuple(POSTED_WITHIN.values()),
                        [current] if current else [], ask)
     profile["posted_within"] = periods[tuple(POSTED_WITHIN.values()).index(picked[0])]
+
+    while True:  # a cap keeps each run polite to the job sites
+        answer = ask_text("5. Max jobs per site per run (1-50)", str(old["max_jobs_per_site"]), ask)
+        if answer.isdigit() and 1 <= int(answer) <= 50:
+            profile["max_jobs_per_site"] = int(answer)
+            break
+        print("  Please type a number from 1 to 50.")
 
     save_search_profile(profile, path)
     return profile

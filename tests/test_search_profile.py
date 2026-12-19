@@ -29,6 +29,7 @@ def test_first_run_saves_answers(tmp_path):
         "n",                      # remote
         "python, react", "senior",
         "1",                      # posted within 24h
+        "99", "10",               # max jobs: 99 is rejected
     )
     profile = run_setup(path, answers)
     assert profile == {
@@ -39,14 +40,15 @@ def test_first_run_saves_answers(tmp_path):
         "include_keywords": ["python", "react"],
         "exclude_keywords": ["senior"],
         "posted_within": "24h",
+        "max_jobs_per_site": 10,
     }
     assert load_search_profile(path) == profile  # saved and read back unchanged
 
 
 def test_second_run_keeps_answers_on_enter(tmp_path):
     path = tmp_path / "search_profile.yaml"
-    first = run_setup(path, fake_input("3", "2", "Sydney NSW", "y", "ml", "", "3"))
-    second = run_setup(path, fake_input("", "", "", "", "-", "", ""))  # '-' clears keywords
+    first = run_setup(path, fake_input("3", "2", "Sydney NSW", "y", "ml", "", "3", ""))
+    second = run_setup(path, fake_input("", "", "", "", "-", "", "", ""))  # '-' clears keywords
     assert second == {**first, "include_keywords": []}
 
 
