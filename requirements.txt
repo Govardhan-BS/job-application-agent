@@ -3,3 +3,4 @@
 python-dotenv   # reads .env
 pyyaml          # reads data/profile.yaml
 pytest          # runs the tests
+playwright      # visible browser for job sites; then run: python -m playwright install chromium

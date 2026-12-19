@@ -20,6 +20,7 @@ cd job-application-agent
 py -3.13 -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
+python -m playwright install chromium   # browser for the Job Finder
 Copy-Item .env.example .env
 ```
 
@@ -71,11 +72,28 @@ python -m jobkit.search_profile
 Answers are saved to `data/search_profile.yaml` (gitignored). Run it again to change
 them; pressing Enter keeps your last answer, and `-` clears a keyword list.
 
+## Logging in to job sites
+
+The Job Finder uses a real, visible browser with its own saved profile. **You log in
+yourself**; jobkit never asks for, stores or types a password:
+
+```powershell
+python -m jobkit.browser            # SEEK, Indeed and LinkedIn, one after another
+python -m jobkit.browser linkedin   # just one site
+```
+
+Each site's login page opens. Sign in (including any CAPTCHA or 2FA), then press Enter
+in the terminal, or type `s` to skip a site. The session is kept in `data/browser_profile/`
+(gitignored), so later runs stay logged in. Delete that folder to log out everywhere.
+
+If a site shows a CAPTCHA or "are you human" check later, jobkit pauses and asks you to
+solve it in the window. It never tries to get around one.
+
 ## Project structure
 
 | Path | Contents |
 |---|---|
-| `src/jobkit/` | Application code; `config.py` holds paths and reads `.env`, `profile.py` loads your profile, `job_ad.py` reads job ads, `search_profile.py` saves search preferences |
+| `src/jobkit/` | Application code; `config.py` holds paths and reads `.env`, `profile.py` loads your profile, `job_ad.py` reads job ads, `search_profile.py` saves search preferences, `browser.py` opens the logged-in browser |
 | `data/` | Your profile (gitignored) and `profile.example.yaml` |
 | `templates/` | Document templates |
 | `outputs/` | Generated CVs and cover letters (gitignored) |
@@ -103,7 +121,7 @@ Searches SEEK, Indeed and LinkedIn, tracks every job, and helps prepare applicat
 You always apply yourself.
 
 - [x] A. Search preferences
-- [ ] B. Login handling (you log in by hand in a visible browser)
+- [x] B. Login handling (you log in by hand in a visible browser)
 - [ ] C. Search scrapers: SEEK, Indeed, LinkedIn
 - [ ] D. Careers page finder
 - [ ] E. Tracker (SQLite + Excel export)
